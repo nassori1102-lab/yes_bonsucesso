@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YES! Idiomas Bonsucesso – Aprenda Inglês em 18 Meses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red: #D91C2A;
+    --red-dark: #B01520;
+    --red-light: #FCE8E9;
+    --white: #FFFFFF;
+    --off-white: #F9F9F9;
+    --dark: #1A1A1A;
+    --gray: #555;
+    --light-gray: #E5E5E5;
+    --radius: 12px;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Open Sans', sans-serif; background: var(--white); color: var(--dark); overflow-x: hidden; }
+
+  .topbar {
+    background: var(--red);
+    color: var(--white);
+    text-align: center;
+    padding: 10px 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+  .topbar span { background: var(--white); color: var(--red); padding: 2px 10px; border-radius: 4px; margin-left: 8px; font-size: 0.78rem; }
+
+  header {
+    background: var(--white);
+    border-bottom: 4px solid var(--red);
+    padding: 16px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 2rem; color: var(--red); }
+  .logo span { color: var(--dark); }
+  .header-info { font-family: 'Montserrat', sans-serif; font-weight: 700; color: var(--red); font-size: 0.95rem; text-align: right; line-height: 1.5; }
+  .header-info small { display: block; font-weight: 600; color: var(--gray); font-size: 0.78rem; }
+
+  /* HERO */
+  .hero {
+    background: var(--red);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 88vh;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 650px; height: 650px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+    top: -180px; right: -80px;
+    pointer-events: none;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 50px 80px 80px;
+    position: relative; z-index: 2;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: var(--white);
+    font-size: 0.77rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 7px 16px; border-radius: 100px; margin-bottom: 24px; width: fit-content;
+    animation: fadeDown 0.5s ease both;
+  }
+  .hero h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(2.2rem, 3.8vw, 3.2rem);
+    font-weight: 900; color: var(--white); line-height: 1.1;
+    margin-bottom: 20px; text-transform: uppercase;
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+  .hero h1 em { font-style: normal; display: block; font-size: 0.55em; font-weight: 700; text-transform: none; opacity: 0.82; margin-bottom: 6px; }
+  .hero p.sub {
+    font-size: 1rem; color: rgba(255,255,255,0.82); line-height: 1.75;
+    max-width: 420px; margin-bottom: 30px;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+  .discount-pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--white); color: var(--red);
+    font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.93rem;
+    padding: 12px 22px; border-radius: 100px; margin-bottom: 28px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+    animation: fadeUp 0.6s ease 0.3s both; width: fit-content;
+  }
+  .discount-pill .tag { background: var(--red); color: var(--white); font-size: 0.68rem; padding: 3px 9px; border-radius: 4px; letter-spacing: 0.06em; }
+  .cta-btn {
+    display: inline-block; background: var(--white); color: var(--red);
+    font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1rem;
+    padding: 17px 36px; border-radius: 100px; text-decoration: none; cursor: pointer; border: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.2);
+    animation: fadeUp 0.6s ease 0.4s both; width: fit-content;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .cta-btn:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(0,0,0,0.25); }
+  .trust-line { margin-top: 16px; font-size: 0.79rem; color: rgba(255,255,255,0.5); animation: fadeUp 0.6s ease 0.5s both; }
+
+  /* FORM */
+  .hero-right {
+    display: flex; align-items: center; justify-content: center;
+    padding: 60px 80px 60px 40px; position: relative; z-index: 2;
+  }
+  .form-card {
+    background: var(--white); border-radius: 20px; padding: 40px 36px;
+    width: 100%; max-width: 420px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.28);
+    animation: fadeUp 0.7s ease 0.2s both;
+  }
+  .form-header {
+    background: var(--red); color: var(--white);
+    font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1rem;
+    text-align: center; padding: 15px; border-radius: 8px;
+    margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .form-sub { font-size: 0.87rem; color: var(--gray); margin-bottom: 20px; text-align: center; line-height: 1.5; }
+  .form-sub strong { color: var(--red); }
+  .input-group { margin-bottom: 13px; }
+  .input-group label { display: block; font-size: 0.73rem; font-weight: 700; color: var(--gray); letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 5px; }
+  .input-group input, .input-group select {
+    width: 100%; padding: 13px 14px; border: 1.5px solid var(--light-gray);
+    border-radius: 8px; font-size: 0.92rem; font-family: 'Open Sans', sans-serif;
+    color: var(--dark); background: #FAFAFA; outline: none; transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .input-group input:focus, .input-group select:focus { border-color: var(--red); background: #fff; }
+  .form-submit {
+    width: 100%; padding: 15px; background: var(--red); color: var(--white);
+    font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.93rem;
+    border: none; border-radius: 8px; cursor: pointer; margin-top: 6px;
+    transition: background 0.2s, transform 0.2s; text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .form-submit:hover { background: var(--red-dark); transform: translateY(-2px); }
+  .form-privacy { text-align: center; font-size: 0.72rem; color: #aaa; margin-top: 10px; }
+
+  /* STATS */
+  .stats-bar {
+    background: var(--dark); padding: 22px 40px;
+    display: flex; justify-content: center; gap: 60px; flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat strong { display: block; font-family: 'Montserrat', sans-serif; font-size: 1.8rem; font-weight: 900; color: var(--red); }
+  .stat span { font-size: 0.78rem; font-weight: 700; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* SECTIONS */
+  section.content { padding: 80px 40px; }
+
+  .section-label {
+    display: inline-block; font-family: 'Montserrat', sans-serif; font-size: 0.7rem; font-weight: 800;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--red);
+    background: var(--red-light); padding: 5px 14px; border-radius: 100px; margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: 'Montserrat', sans-serif; font-size: clamp(1.7rem, 2.8vw, 2.2rem);
+    font-weight: 900; color: var(--dark); margin-bottom: 12px; line-height: 1.2; text-transform: uppercase;
+  }
+  .section-sub { color: var(--gray); font-size: 0.96rem; max-width: 540px; line-height: 1.7; margin-bottom: 44px; }
+
+  .steps-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; max-width: 960px; margin: 0 auto; }
+  .step-card {
+    border: 2px solid var(--light-gray); border-radius: var(--radius); padding: 34px 24px;
+    background: var(--white); transition: border-color 0.2s, transform 0.2s;
+  }
+  .step-card:hover { border-color: var(--red); transform: translateY(-5px); }
+  .step-num { font-family: 'Montserrat', sans-serif; font-size: 3.5rem; font-weight: 900; color: var(--red-light); line-height: 1; margin-bottom: 10px; }
+  .step-card h3 { font-family: 'Montserrat', sans-serif; font-size: 0.95rem; font-weight: 800; color: var(--dark); margin-bottom: 8px; text-transform: uppercase; }
+  .step-card p { font-size: 0.87rem; color: var(--gray); line-height: 1.6; }
+
+  .audiences-section { background: var(--off-white); }
+  .audiences-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; max-width: 960px; margin: 0 auto; }
+  .audience-card {
+    background: var(--white); border-radius: var(--radius); padding: 32px 24px;
+    border-top: 4px solid var(--red); box-shadow: 0 4px 20px rgba(0,0,0,0.05); transition: transform 0.2s;
+  }
+  .audience-card:hover { transform: translateY(-4px); }
+  .audience-icon { font-size: 2.3rem; margin-bottom: 12px; }
+  .audience-card h3 { font-family: 'Montserrat', sans-serif; font-size: 0.95rem; font-weight: 800; color: var(--dark); margin-bottom: 8px; text-transform: uppercase; }
+  .audience-card p { font-size: 0.86rem; color: var(--gray); line-height: 1.6; }
+
+  .diffs-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; max-width: 1040px; margin: 0 auto; }
+  .diff-card {
+    background: var(--white); border-radius: var(--radius); padding: 28px 16px; text-align: center;
+    border: 1.5px solid var(--light-gray); transition: transform 0.2s, border-color 0.2s;
+  }
+  .diff-card:hover { transform: translateY(-4px); border-color: var(--red); }
+  .diff-icon { font-size: 2rem; margin-bottom: 11px; }
+  .diff-card h4 { font-family: 'Montserrat', sans-serif; font-size: 0.86rem; font-weight: 800; color: var(--dark); margin-bottom: 7px; text-transform: uppercase; }
+  .diff-card p { font-size: 0.82rem; color: var(--gray); line-height: 1.5; }
+
+  /* CTA FINAL */
+  .cta-section { background: var(--red); text-align: center; padding: 80px 40px; }
+  .cta-section h2 { font-family: 'Montserrat', sans-serif; font-size: clamp(1.8rem,3.5vw,2.6rem); font-weight: 900; color: var(--white); text-transform: uppercase; margin-bottom: 14px; }
+  .cta-section p { font-size: 1rem; color: rgba(255,255,255,0.78); margin-bottom: 32px; }
+  .cta-btn-white {
+    display: inline-block; background: var(--white); color: var(--red);
+    font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1rem;
+    padding: 17px 40px; border-radius: 100px; text-decoration: none; cursor: pointer; border: none;
+    text-transform: uppercase; letter-spacing: 0.04em;
+    transition: transform 0.2s, opacity 0.2s; box-shadow: 0 8px 28px rgba(0,0,0,0.15);
+  }
+  .cta-btn-white:hover { transform: translateY(-3px); opacity: 0.95; }
+
+  footer { background: var(--dark); color: rgba(255,255,255,0.45); text-align: center; padding: 26px 20px; font-size: 0.8rem; }
+  footer strong { color: var(--red); }
+
+  @keyframes fadeUp { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes fadeDown { from { opacity:0; transform:translateY(-14px); } to { opacity:1; transform:translateY(0); } }
+  .text-center { text-align: center; }
+  .mx-auto { margin-left: auto; margin-right: auto; }
+
+  @media (max-width:900px) {
+    .hero { grid-template-columns:1fr; min-height:auto; }
+    .hero-left { padding:60px 28px 36px; }
+    .hero-right { padding:0 28px 60px; }
+    .form-card { max-width:100%; }
+    .steps-grid, .audiences-grid { grid-template-columns:1fr; }
+    .diffs-grid { grid-template-columns:1fr 1fr; }
+    header { padding:16px 28px; }
+    .stats-bar { gap:28px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">🎉 Desconto especial na matrícula para novos alunos! <span>TEMPO LIMITADO</span></div>
+
+<header>
+  <div class="logo">YES<span>!</span> Idiomas</div>
+  <div class="header-info">📞 (21) 3868-4020<small>Unidade Bonsucesso</small></div>
+</header>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="badge">📍 Unidade Bonsucesso – Rio de Janeiro</div>
+    <h1><em>Fale inglês de verdade</em>Fluente em<br>18 meses.</h1>
+    <p class="sub">Método YES! com foco em conversação desde a primeira aula. Para crianças a partir de 3 anos, adolescentes e adultos. Presencial, perto de você em Bonsucesso.</p>
+    <div class="discount-pill">🎁 Desconto especial na matrícula <span class="tag">EXCLUSIVO</span></div>
+    <a href="#form" class="cta-btn">Quero meu desconto agora →</a>
+    <p class="trust-line">✓ Sem compromisso &nbsp;·&nbsp; ✓ Resposta em até 1h &nbsp;·&nbsp; ✓ +50 anos de experiência</p>
+  </div>
+
+  <div class="hero-right" id="form">
+    <div class="form-card">
+      <div class="form-header">Garanta seu desconto na matrícula!</div>
+      <p class="form-sub">Preencha e nossa equipe confirma o desconto da unidade <strong>Bonsucesso</strong>.</p>
+      <div class="input-group"><label>Nome completo</label><input type="text" placeholder="Digite seu nome"></div>
+      <div class="input-group"><label>WhatsApp</label><input type="tel" placeholder="(21) 9 0000-0000"></div>
+      <div class="input-group"><label>E-mail</label><input type="email" placeholder="seu@email.com"></div>
+      <div class="input-group">
+        <label>Para quem é o curso?</label>
+        <select>
+          <option value="">Selecione...</option>
+          <option>Para mim (adulto)</option>
+          <option>Para meu filho(a) – criança (3-12 anos)</option>
+          <option>Para meu filho(a) – adolescente (13-17 anos)</option>
+        </select>
+      </div>
+      <button class="form-submit">QUERO MEU DESCONTO →</button>
+      <p class="form-privacy">🔒 Seus dados estão seguros. Não enviamos spam.</p>
+    </div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat"><strong>+50 anos</strong><span>de experiência</span></div>
+  <div class="stat"><strong>18 meses</strong><span>para a fluência</span></div>
+  <div class="stat"><strong>2h30/sem</strong><span>de aula presencial</span></div>
+  <div class="stat"><strong>3 anos+</strong><span>idade mínima</span></div>
+</div>
+
+<section class="content">
+  <div style="max-width:960px;margin:0 auto">
+    <div class="section-label">Como funciona</div>
+    <h2 class="section-title">Do zero à fluência<br>em 3 passos</h2>
+    <p class="section-sub">Método comprovado: você aprende inglês falando inglês desde o primeiro dia.</p>
+    <div class="steps-grid">
+      <div class="step-card"><div class="step-num">01</div><h3>Conheça a escola</h3><p>Visite a unidade Bonsucesso, conheça a metodologia e garanta seu desconto na matrícula.</p></div>
+      <div class="step-card"><div class="step-num">02</div><h3>Turma no seu ritmo</h3><p>Turmas por faixa etária com horários flexíveis que encaixam na sua rotina.</p></div>
+      <div class="step-card"><div class="step-num">03</div><h3>Fluência em 18 meses</h3><p>Com 2h30 de aula por semana você completa o curso e fala inglês com confiança.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="content audiences-section">
+  <div style="max-width:960px;margin:0 auto">
+    <div class="section-label">Para toda a família</div>
+    <h2 class="section-title">Inglês para cada<br>fase da vida</h2>
+    <p class="section-sub">Turmas, materiais e metodologia específicos para cada faixa etária em Bonsucesso.</p>
+    <div class="audiences-grid">
+      <div class="audience-card"><div class="audience-icon">🧒</div><h3>Crianças (3–12 anos)</h3><p>Método lúdico com músicas, jogos e histórias. A melhor fase para desenvolver pronúncia natural.</p></div>
+      <div class="audience-card"><div class="audience-icon">🎒</div><h3>Adolescentes (13–17 anos)</h3><p>Inglês para ENEM, vestibular e intercâmbio. Aulas dinâmicas e relevantes para os jovens.</p></div>
+      <div class="audience-card"><div class="audience-icon">💼</div><h3>Adultos (18+)</h3><p>Foco no dia a dia: trabalho, viagens e networking. Aprenda o que você vai realmente usar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="content text-center">
+  <div style="max-width:1040px;margin:0 auto">
+    <div class="section-label mx-auto" style="display:table">Por que a YES!</div>
+    <h2 class="section-title text-center">A escola certa para<br>você em Bonsucesso</h2>
+    <p class="section-sub mx-auto text-center" style="margin-bottom:38px">Mais de 50 anos de experiência em uma escola presencial no seu bairro.</p>
+    <div class="diffs-grid">
+      <div class="diff-card"><div class="diff-icon">🗣️</div><h4>Conversação desde o dia 1</h4><p>Você pratica inglês real desde a primeira aula, sem decoreba.</p></div>
+      <div class="diff-card"><div class="diff-icon">🏆</div><h4>Melhor franquia 2023</h4><p>Reconhecida como melhor rede de idiomas no ranking nacional de franquias.</p></div>
+      <div class="diff-card"><div class="diff-icon">📍</div><h4>Presencial em Bonsucesso</h4><p>Escola física no seu bairro com professores qualificados e ambiente imersivo.</p></div>
+      <div class="diff-card"><div class="diff-icon">⚡</div><h4>Fluência em 18 meses</h4><p>Curso completo com apenas 2h30 de aula semanal. Resultado comprovado.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>Garanta seu desconto<br>na matrícula hoje!</h2>
+  <p>Vagas limitadas. Aprenda inglês presencial perto de você em Bonsucesso.</p>
+  <a href="#form" class="cta-btn-white">Quero meu desconto agora →</a>
+</section>
+
+<footer>
+  <p><strong>YES! Idiomas Bonsucesso</strong> &nbsp;|&nbsp; Rua Baturité, 32 – Bonsucesso, Rio de Janeiro &nbsp;|&nbsp; (21) 3868-4020</p>
+  <p style="margin-top:7px">© 2025 YES! Idiomas · Todos os direitos reservados</p>
+</footer>
+</body>
+</html>
